@@ -1,4 +1,5 @@
 import { motion } from "framer-motion"
+import { TypeAnimation } from "react-type-animation"
 
 function App() {
 
@@ -53,7 +54,11 @@ function App() {
 
   return (
 
-    <div className="bg-black text-white min-h-screen">
+    // <div className="bg-black text-white min-h-screen">
+    <div className="bg-black text-white min-h-screen relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500 opacity-20 blur-3xl rounded-full"></div>
+
+<div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 opacity-20 blur-3xl rounded-full"></div>
 
       {/* NAVBAR */}
       <nav className="sticky top-0 z-50 bg-black/70 backdrop-blur-lg border-b border-gray-800">
@@ -110,9 +115,24 @@ function App() {
           Anjali Pandey
         </h1>
 
-        <p className="text-gray-400 mt-6 text-2xl">
-          Java Backend Developer | Spring Boot | Microservices
-        </p>
+        <TypeAnimation
+  sequence={[
+    "Java Backend Developer",
+    2000,
+    "Spring Boot Developer",
+    2000,
+    "Microservices Engineer",
+    2000,
+    "API Security Enthusiast",
+    2000,
+    "Bug Hunting Learner",
+    2000,
+  ]}
+  wrapper="span"
+  speed={50}
+  repeat={Infinity}
+  className="text-gray-400 mt-6 text-2xl block"
+/>
 
         <p className="max-w-3xl mt-8 text-gray-500 leading-8">
           Backend-focused software engineer experienced in scalable APIs,
@@ -384,6 +404,37 @@ function App() {
               anjali0503
             </a>
           </p>
+
+          {/* TERMINAL SECTION */}
+<section className="max-w-6xl mx-auto px-6 py-24">
+
+  <h2 className="text-5xl font-bold mb-12">
+    Developer Console
+  </h2>
+
+  <motion.div
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
+    transition={{ duration: 1 }}
+    className="bg-black border border-green-500 rounded-3xl p-8 shadow-2xl"
+  >
+
+    <div className="text-green-400 font-mono text-lg leading-10">
+
+      <p>$ Initializing backend systems...</p>
+      <p>$ Spring Boot services running...</p>
+      <p>$ Docker containers deployed...</p>
+      <p>$ Secure JWT authentication enabled...</p>
+      <p>$ API gateway connected...</p>
+      <p>$ Microservices architecture active...</p>
+      <p>$ Monitoring security vulnerabilities...</p>
+      <p>$ Optimizing database queries...</p>
+
+    </div>
+
+  </motion.div>
+
+</section>
 
         </div>
 
