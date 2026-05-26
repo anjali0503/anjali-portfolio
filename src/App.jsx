@@ -1,3 +1,5 @@
+import { motion } from "framer-motion"
+
 function App() {
 
   const skills = [
@@ -53,30 +55,78 @@ function App() {
 
     <div className="bg-black text-white min-h-screen">
 
+      {/* NAVBAR */}
+      <nav className="sticky top-0 z-50 bg-black/70 backdrop-blur-lg border-b border-gray-800">
+
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+
+          <h1 className="text-2xl font-bold">
+            Anjali Pandey
+          </h1>
+
+          <div className="flex gap-6 text-sm md:text-base">
+
+            <a href="#about" className="hover:text-gray-400">
+              About
+            </a>
+
+            <a href="#skills" className="hover:text-gray-400">
+              Skills
+            </a>
+
+            <a href="#projects" className="hover:text-gray-400">
+              Projects
+            </a>
+
+            <a href="#security" className="hover:text-gray-400">
+              Security
+            </a>
+
+            <a href="#contact" className="hover:text-gray-400">
+              Contact
+            </a>
+
+          </div>
+
+        </div>
+
+      </nav>
+
       {/* HERO SECTION */}
-      <section className="flex flex-col items-center justify-center text-center py-20 px-6">
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="flex flex-col items-center justify-center text-center py-24 px-6"
+      >
 
         <img
           src="/profile.jpg"
           alt="Anjali"
-          className="w-40 h-40 rounded-full object-cover border-4 border-white"
+          className="w-44 h-44 rounded-full object-cover border-4 border-white shadow-2xl"
         />
 
-        <h1 className="text-5xl font-bold mt-6">
+        <h1 className="text-6xl font-bold mt-8">
           Anjali Pandey
         </h1>
 
-        <p className="text-gray-400 mt-4 text-xl">
+        <p className="text-gray-400 mt-6 text-2xl">
           Java Backend Developer | Spring Boot | Microservices
         </p>
 
-        <div className="flex gap-4 mt-6 flex-wrap justify-center">
+        <p className="max-w-3xl mt-8 text-gray-500 leading-8">
+          Backend-focused software engineer experienced in scalable APIs,
+          microservices architecture, cloud deployments, secure authentication systems,
+          and performance optimization.
+        </p>
+
+        <div className="flex gap-4 mt-10 flex-wrap justify-center">
 
           <a
             href="https://www.linkedin.com/in/anjali-pandey53/"
             target="_blank"
             rel="noreferrer"
-            className="bg-white text-black px-5 py-2 rounded-lg font-semibold"
+            className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:scale-105 transition duration-300"
           >
             LinkedIn
           </a>
@@ -84,54 +134,68 @@ function App() {
           <a
             href="/resume.pdf"
             download
-            className="border border-white px-5 py-2 rounded-lg"
+            className="border border-white px-6 py-3 rounded-xl hover:bg-white hover:text-black transition duration-300"
           >
-            Resume
+            Download Resume
           </a>
 
           <a
             href="https://github.com/anjali0503"
             target="_blank"
             rel="noreferrer"
-            className="border border-gray-500 px-5 py-2 rounded-lg"
+            className="border border-gray-500 px-6 py-3 rounded-xl hover:border-white transition duration-300"
           >
             GitHub
           </a>
 
         </div>
-      </section>
+
+      </motion.section>
 
       {/* ABOUT */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
+      <section
+        id="about"
+        className="max-w-6xl mx-auto px-6 py-24"
+      >
 
-        <h2 className="text-4xl font-bold mb-8">
+        <h2 className="text-5xl font-bold mb-12">
           About Me
         </h2>
 
-        <p className="text-gray-300 leading-8 text-lg">
-          Passionate Java Backend Developer experienced in building scalable
-          microservices, REST APIs, cloud deployments, and secure backend systems.
-          Interested in API security, JWT authentication, and backend architecture.
+        <p className="text-gray-300 leading-9 text-lg">
+          Passionate Java Backend Developer with experience designing scalable
+          backend systems using Spring Boot, REST APIs, Hibernate, MySQL,
+          Docker, Jenkins, and AWS.
+          I enjoy building secure applications, optimizing performance,
+          and exploring API security and bug hunting concepts.
         </p>
 
       </section>
 
       {/* SKILLS */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
+      <section
+        id="skills"
+        className="max-w-6xl mx-auto px-6 py-24"
+      >
 
-        <h2 className="text-4xl font-bold mb-10">
+        <h2 className="text-5xl font-bold mb-12">
           Skills
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
 
           {skills.map((skill, index) => (
-            <div
+
+            <motion.div
               key={index}
-              className="border border-gray-700 rounded-xl p-5 text-center hover:bg-white hover:text-black transition duration-300"
+              whileHover={{ scale: 1.08 }}
+              className="border border-gray-700 rounded-2xl p-6 text-center shadow-lg hover:border-white transition duration-300"
             >
+
               {skill}
-            </div>
+
+            </motion.div>
+
           ))}
 
         </div>
@@ -139,33 +203,38 @@ function App() {
       </section>
 
       {/* EXPERIENCE */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
+      <section className="max-w-6xl mx-auto px-6 py-24">
 
-        <h2 className="text-4xl font-bold mb-10">
+        <h2 className="text-5xl font-bold mb-12">
           Experience
         </h2>
 
-        <div className="space-y-8">
+        <div className="space-y-12">
 
           {experiences.map((exp, index) => (
-            <div
+
+            <motion.div
               key={index}
-              className="border-l-4 border-white pl-6"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="border-l-4 border-white pl-8"
             >
 
-              <h3 className="text-2xl font-semibold">
+              <h3 className="text-3xl font-semibold">
                 {exp.role}
               </h3>
 
-              <p className="text-gray-400 mt-2">
+              <p className="text-gray-400 mt-3 text-lg">
                 {exp.company}
               </p>
 
-              <p className="text-gray-500 text-sm mt-1">
+              <p className="text-gray-500 mt-2">
                 {exp.year}
               </p>
 
-            </div>
+            </motion.div>
+
           ))}
 
         </div>
@@ -173,47 +242,120 @@ function App() {
       </section>
 
       {/* PROJECTS */}
-      <section className="max-w-6xl mx-auto px-6 py-16">
+      <section
+        id="projects"
+        className="max-w-7xl mx-auto px-6 py-24"
+      >
 
-        <h2 className="text-4xl font-bold mb-10">
+        <h2 className="text-5xl font-bold mb-12">
           Projects
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
           {projects.map((project, index) => (
-            <div
+
+            <motion.div
               key={index}
-              className="border border-gray-700 rounded-2xl p-6 hover:border-white transition duration-300"
+              whileHover={{ scale: 1.05 }}
+              className="border border-gray-700 rounded-3xl p-8 hover:border-white transition duration-300 shadow-xl"
             >
 
-              <h3 className="text-2xl font-semibold mb-4">
+              <h3 className="text-2xl font-bold mb-5">
                 {project.title}
               </h3>
 
-              <p className="text-gray-400 mb-4">
+              <p className="text-blue-400 mb-5">
                 {project.tech}
               </p>
 
-              <p className="text-gray-300 leading-7">
+              <p className="text-gray-300 leading-8">
                 {project.desc}
               </p>
 
-            </div>
+            </motion.div>
+
           ))}
 
         </div>
 
       </section>
 
-      {/* CONTACT */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
+      {/* BUG HUNTING SECTION */}
+      <section
+        id="security"
+        className="max-w-6xl mx-auto px-6 py-24"
+      >
 
-        <h2 className="text-4xl font-bold mb-10">
+        <h2 className="text-5xl font-bold mb-12">
+          API Security & Bug Hunting
+        </h2>
+
+        <div className="border border-green-500 rounded-3xl p-10 bg-black shadow-2xl">
+
+          <p className="text-green-400 text-lg leading-9">
+
+            Passionate about backend security, authentication mechanisms,
+            API authorization vulnerabilities, JWT security,
+            and secure microservices architecture.
+
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6 mt-10">
+
+            <div className="border border-gray-700 rounded-2xl p-6">
+
+              <h3 className="text-2xl font-semibold mb-4 text-green-400">
+                Security Interests
+              </h3>
+
+              <ul className="space-y-3 text-gray-300">
+
+                <li>• JWT Authentication Security</li>
+                <li>• API Authorization Flaws</li>
+                <li>• OWASP API Security</li>
+                <li>• Secure Backend Architecture</li>
+                <li>• Data Protection & Masking</li>
+
+              </ul>
+
+            </div>
+
+            <div className="border border-gray-700 rounded-2xl p-6">
+
+              <h3 className="text-2xl font-semibold mb-4 text-green-400">
+                Backend Engineering
+              </h3>
+
+              <ul className="space-y-3 text-gray-300">
+
+                <li>• Microservices Architecture</li>
+                <li>• REST API Development</li>
+                <li>• CI/CD Pipelines</li>
+                <li>• Docker Deployments</li>
+                <li>• Cloud Infrastructure</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="max-w-6xl mx-auto px-6 py-24"
+      >
+
+        <h2 className="text-5xl font-bold mb-12">
           Contact
         </h2>
 
-        <div className="space-y-6 text-lg">
+        <div className="space-y-6 text-xl">
 
           <p>
             📧 Email: tpanjali25@gmail.com
@@ -225,7 +367,7 @@ function App() {
               href="https://www.linkedin.com/in/anjali-pandey53/"
               target="_blank"
               rel="noreferrer"
-              className="text-blue-400 ml-2"
+              className="text-blue-400 ml-3"
             >
               anjali-pandey53
             </a>
@@ -237,7 +379,7 @@ function App() {
               href="https://github.com/anjali0503"
               target="_blank"
               rel="noreferrer"
-              className="text-blue-400 ml-2"
+              className="text-blue-400 ml-3"
             >
               anjali0503
             </a>
