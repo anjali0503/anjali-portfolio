@@ -56,7 +56,7 @@ function App() {
       <section className="flex flex-col items-center justify-center text-center py-20 px-6">
 
         <img
-          src="/ANJALIPP.jpg"
+          src="/profile.jpg"
           alt="Anjali"
           className="w-40 h-40 rounded-full object-cover border-4 border-white"
         />
@@ -79,12 +79,27 @@ function App() {
             LinkedIn
           </a>
 
-          <a
-            href="#"
+          {/* <a
+           href="/resume.pdf" download
             className="border border-white px-5 py-2 rounded-lg"
           >
             Resume
-          </a>
+          </a> */}
+
+          <a
+    href="/resume.pdf"
+    download
+   className="border border-white px-5 py-2 rounded-lg"
+        >
+  Resume
+</a>
+            <a
+  href="https://github.com/anjali0503"
+  target="_blank"
+  className="border border-gray-500 px-5 py-2 rounded-lg"
+>
+  GitHub
+</a>
 
         </div>
       </section>
@@ -189,6 +204,45 @@ function App() {
         </div>
       </section>
 
+
+          {/* CONTACT */}
+<section className="max-w-5xl mx-auto px-6 py-20">
+
+  <h2 className="text-4xl font-bold mb-10">
+    Contact
+  </h2>
+
+  <div className="space-y-6 text-lg">
+
+    <p>
+      📧 Email: tpanjali25@gmail.com
+    </p>
+
+    <p>
+      🔗 LinkedIn:
+      <a
+        href="https://www.linkedin.com/in/anjali-pandey53/"
+        target="_blank"
+        className="text-blue-400 ml-2"
+      >
+        anjali-pandey53
+      </a>
+    </p>
+
+    <p>
+      💻 GitHub:
+      <a
+        href="https://github.com/anjali0503"
+        target="_blank"
+        className="text-blue-400 ml-2"
+      >
+        anjali0503
+      </a>
+    </p>
+
+  </div>
+
+</section>
     </div>
   )
 }
